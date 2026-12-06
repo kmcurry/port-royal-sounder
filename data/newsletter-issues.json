@@ -1,5 +1,908 @@
 [
   {
+    "id": "2026-12-06",
+    "issueNumber": 206,
+    "title": "Next 7 Days in Beaufort County",
+    "publishDate": "2026-12-06",
+    "subject": "Port Royal Sounder No. 206: the next 7 days of events and supplier prices",
+    "preheader": "Week of December 6, 2026 to December 12, 2026",
+    "intro": "This issue is built from the live calendar plus the current supplier price watch. It covers the next 7 days from today, along with public supplier prices we can verify without relying on blocked grocery-chain pages.",
+    "sections": [
+      {
+        "title": "Sunday Through Tuesday",
+        "items": [
+          {
+            "name": "Planning Commission (T)",
+            "location": "Beaufort, SC 29902 County Council Chambers",
+            "city": "Beaufort",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "free",
+            "costLabel": "Free",
+            "link": "https://www.beaufortcountysc.gov/events/2026/12/12.07.2026 Planning.html",
+            "sourceName": "Beaufort County Calendar",
+            "note": "Monday, December 7 at 6:00 PM. Public meeting listed on Beaufort County Calendar.",
+            "hasMore": false,
+            "tags": [
+              "Civic"
+            ]
+          },
+          {
+            "name": "Animal Services Ad Hoc Committee",
+            "location": "Beaufort, SC",
+            "city": "Beaufort",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "free",
+            "costLabel": "Free",
+            "link": "https://www.beaufortcountysc.gov/events/2026/12/12.08.2026 Animal Serv Ad Hoc.html",
+            "sourceName": "Beaufort County Calendar",
+            "note": "Tuesday, December 8 at 10:00 AM. Public meeting listed on Beaufort County Calendar.",
+            "hasMore": false,
+            "tags": [
+              "Civic"
+            ]
+          },
+          {
+            "name": "Beaufort Memorial Hospital Board of Trustees (GOVERNANCE MEETING)",
+            "location": "Beaufort, SC",
+            "city": "Beaufort",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "free",
+            "costLabel": "Free",
+            "link": "https://www.beaufortcountysc.gov/events/2026/12/12.08.2026 BMH Governance.html",
+            "sourceName": "Beaufort County Calendar",
+            "note": "Tuesday, December 8 at 5:30 PM. Public meeting listed on Beaufort County Calendar.",
+            "hasMore": false,
+            "tags": [
+              "Civic"
+            ]
+          },
+          {
+            "name": "Motown Throwdown",
+            "location": "SC, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonpourhouse.com/event/motown-throwdown-3/2026-12-06/",
+            "sourceName": "Charleston Pour House",
+            "note": "Sunday, December 6 at 1:30 PM. Motown Throwdown Charleston Pour House | Deck Stage Sundays from 1:30pm – 4:30pm Entry is $5 cash at the door + cover charge will start at 1pm...  Patrons of the farmers market will have access to the deck bar and deck restrooms throughout the market.  Those who want to hang on the deck and enjoy Motown Throwdown will be asked to pay the $5 door charge.",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "Joey Harkum",
+            "location": "29412, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonpourhouse.com/event/joey-harkum/",
+            "sourceName": "Charleston Pour House",
+            "note": "Sunday, December 6 at 8:00 PM. Joey Harkum w/ Droze & the Drift (Acoustic) Sunday, December 6th, 2026 Charleston Pour House | Main Stage 7:00pm doors /8:00pm show $17 advance / $20 day of show Joey Harkum For his entire life Joey Harkum has been strumming a guitar and after a decade of touring as the lead singer and songwriter of Baltimore-based band Pasadena, he released his debut solo album, Love and Labor, to critical acclaim in 2016.  Along with a relentless touring schedule Joey has most recently been working on his 5th studio album ‘One",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "Neon Nines Putting Leagues",
+            "location": "29412, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonpourhouse.com/event/poho-disc-jam-3/2026-12-07/",
+            "sourceName": "Charleston Pour House",
+            "note": "Monday, December 7 at 6:00 PM. Neon Nine Putting League November 9, 16, 23, 30 December 7, 14, 21 January 18, 25 February 1, 8, 15, 22 March 1, 8 Charleston Pour House | Back Lot $10 Buy-In | Putting 6pm-9pm | Deck bar opens at 4pm Mondays in the lot during Headstrings Collective All skill levels welcome.  *Individual scoring*",
+            "hasMore": false,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "The Headstrings Collective - Monday Muse",
+            "location": "SC, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonpourhouse.com/event/the-headstrings-collective-monday-muse-8-2026-09-14-2/2026-12-07/",
+            "sourceName": "Charleston Pour House",
+            "note": "Monday, December 7 at 6:00 PM. The Headstrings Collective Monday Muse (feat.  Scott Baston / Bill Jarrett and special guests) * A New Lineup Every Week* Mondays Charleston Pour House | Deck Stage 5pm doors /6pm shows 2 x sets FREE SHOWS Lineup: Scott Baston Bill Jarrett Corey Stephens Ethan Hamlin Danny Circharo JT Rollerson The Headstrings Collective The Headstrings Collective is the latest creative project from longtime friends and collaborators Scott Baston and Bill Jarrett.  Known for their years together in the beloved Southern jam band",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "A Charlie Brown Christmas",
+            "location": "Charleston, SC",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "unknown",
+            "costLabel": "Ask venue",
+            "link": "https://musicfarm.com/event/a-charlie-brown-christmas/",
+            "sourceName": "Music Farm",
+            "note": "Monday, December 7 at 8:00 PM. Jeffrey Bützer trio performs Vince Guaraldi's | with special guest The Home Alones | Doors: 7:30 pm | Show: 8:00 pm",
+            "hasMore": false,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "Kanika Moore & The Brown Eyed Bois",
+            "location": "SC, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonpourhouse.com/event/kanika-moore-the-brown-eyed-bois-8/2026-12-08/",
+            "sourceName": "Charleston Pour House",
+            "note": "Tuesday, December 8 at 6:00 PM. Kanika Moore & The Brown Eyed Bois featuring Sean Bing (Doom Flamingo, Runaway Gin, Psycodelics) Noah Jones (Psycodelics, Little Bird) James Rubush (Psycodelics, Whut? , Little Bird ) with special guest Ben Mossman (Bass) (Little Bird, Wolf Mask, Lureto) Deck Stage 5pm doors/6pm shows 2x sets $10 @ the door *By purchasing a ticket, you agree to receive emails from ARTIST and PROMOTER.  * Show is for all ages.",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Wednesday And Thursday",
+        "items": [
+          {
+            "name": "Birding at Whitehall Park: Land Preservation Nature Program",
+            "location": "Beaufort, SC",
+            "city": "Beaufort",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "free",
+            "costLabel": "Free",
+            "link": "https://www.beaufortcountysc.gov/events/2026/12/12.09.2026 Birding at WH.html",
+            "sourceName": "Beaufort County Calendar",
+            "note": "Wednesday, December 9 at 8:30 AM. Public meeting listed on Beaufort County Calendar.",
+            "hasMore": false,
+            "tags": [
+              "Civic"
+            ]
+          },
+          {
+            "name": "Stormwater Management Utility Board Workshop (T)",
+            "location": "Beaufort, SC 29902 - Planning Department Meeting Room",
+            "city": "Beaufort",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "free",
+            "costLabel": "Free",
+            "link": "https://www.beaufortcountysc.gov/events/2026/12/12.09.2026.html",
+            "sourceName": "Beaufort County Calendar",
+            "note": "Wednesday, December 9 at 1:00 PM. Public meeting listed on Beaufort County Calendar.",
+            "hasMore": false,
+            "tags": [
+              "Civic"
+            ]
+          },
+          {
+            "name": "Stormwater Management Utility Board (T)",
+            "location": "Beaufort, SC 29902 County Council Chambers",
+            "city": "Beaufort",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "free",
+            "costLabel": "Free",
+            "link": "https://www.beaufortcountysc.gov/events/2026/12/12.09.2026 SWUB.html",
+            "sourceName": "Beaufort County Calendar",
+            "note": "Wednesday, December 9 at 2:00 PM. Public meeting listed on Beaufort County Calendar.",
+            "hasMore": false,
+            "tags": [
+              "Civic"
+            ]
+          },
+          {
+            "name": "Keep Beaufort County Beautiful Board (T)",
+            "location": "Beaufort, SC 29902 County Council Chambers",
+            "city": "Beaufort",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "free",
+            "costLabel": "Free",
+            "link": "https://www.beaufortcountysc.gov/events/2026/12/12.10.2026 KBCB Board.html",
+            "sourceName": "Beaufort County Calendar",
+            "note": "Thursday, December 10 at 1:00 PM. Public meeting listed on Beaufort County Calendar.",
+            "hasMore": false,
+            "tags": [
+              "Civic"
+            ]
+          },
+          {
+            "name": "Lowcountry Council of Governments",
+            "location": "Yemassee, SC 29945",
+            "city": "Yemassee",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "free",
+            "costLabel": "Free",
+            "link": "https://www.beaufortcountysc.gov/events/2026/12/12.10.2026 LCOG.html",
+            "sourceName": "Beaufort County Calendar",
+            "note": "Thursday, December 10 at 6:30 PM. *AT THE CONCLUSION OF THE FINANCE, ADMINISTRATION, AND ECONOMIC DEVELOPMENT COMMITTEE MEETING, NO SOONER THAN 3:00 PM*",
+            "hasMore": false,
+            "tags": [
+              "Civic"
+            ]
+          },
+          {
+            "name": "The Reckoning",
+            "location": "SC, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonpourhouse.com/event/the-reckoning-5-2024-08-07/2026-12-09/",
+            "sourceName": "Charleston Pour House",
+            "note": "Wednesday, December 9 at 6:30 PM. The Reckoning Every Wednesday 5pm Doors/6:30pm Show 2 Sets of Grateful Dead $10 at the door.  * Show is 21+.  Attendees under the age of 21 must be accompanied by a parent or guardian.",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "Dallas Baker",
+            "location": "SC, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonpourhouse.com/event/dallas-baker/",
+            "sourceName": "Charleston Pour House",
+            "note": "Thursday, December 10 at 6:00 PM. Dallas Baker 7th Annual Ugly Christmas Sweater Party W/ Nick Radford, Rob Lowe, Jeff Nark, Harry Holden, Dave Vaughan, and more!  Thursday, December 10th, 2026 Charleston Pour House | Deck Stage 5pm doors / 6:00pm show $10 advance / $10 day of show Dallas Bakers 7th Annualy Ugly Christmas Sweater Party ft.  The Pluff Daddy’s W/ Nick Radford, Rob Lowe, Jeff Nark, Harry Holden, Dave Vaughan, and more!",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "Hannah Wicklund",
+            "location": "29412, United States",
+            "city": "Hilton Head Island",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonpourhouse.com/event/hannah-wicklund/",
+            "sourceName": "Charleston Pour House",
+            "note": "Thursday, December 10 at 9:00 PM. Hannah Wicklund w/ Slow Funeral & Leah Blevins Thursday, December 10th, 2026 Charleston Pour House | Main Stage 8:00pm Doors / 9:00pm Show $15 Advance / $20 Day of Show Hannah Wicklund Hannah Wicklund is a South-Carolina-born rock musician who has spent more than two decades connecting people over her raw vocal power, world class guitar playing and awe inspiring live performances.  Blending the raw power of rock n’ roll, soul and psychedelic, Wicklund creates music for those seeking authenticity, human connection",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Friday And Saturday",
+        "items": [
+          {
+            "name": "December 11",
+            "location": "Beaufort, SC",
+            "city": "Beaufort",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "unknown",
+            "costLabel": "Ask venue",
+            "link": "https://www.uscbcenterforthearts.com/",
+            "sourceName": "USCB Center for the Arts",
+            "note": "Friday, December 11. The Sounds of Christmas",
+            "hasMore": false,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "The Sounds of Christmas",
+            "location": "Beaufort, SC",
+            "city": "Beaufort",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "unknown",
+            "costLabel": "Ask venue",
+            "link": "https://www.uscbcenterforthearts.com/",
+            "sourceName": "USCB Center for the Arts",
+            "note": "Friday, December 11. A Jazz Celebration",
+            "hasMore": false,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "Daufuskie Island Fire District",
+            "location": "Daufuskie Island, SC 29915",
+            "city": "Daufuskie Island",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "free",
+            "costLabel": "Free",
+            "link": "https://www.beaufortcountysc.gov/events/2026/12/12.12.2026 DIFD.html",
+            "sourceName": "Beaufort County Calendar",
+            "note": "Saturday, December 12 at 5:30 PM. Public meeting listed on Beaufort County Calendar.",
+            "hasMore": false,
+            "tags": [
+              "Civic"
+            ]
+          },
+          {
+            "name": "Remembering Todd",
+            "location": "SC, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonpourhouse.com/event/remembering-todd-2/",
+            "sourceName": "Charleston Pour House",
+            "note": "Friday, December 11 at 6:00 PM. Remembering Todd Celebrating the Songs of Todd Snider, John Prine, Guy Clark & more Friday, December 11, 2026 Charleston Pour House | Deck Stage 5pm doors / 6pm show $10 Advanced / $15 Day of Show Remembering Todd – Celebrating the Songs of Todd Snider, John Prine, Guy Clark & more feat.  Joel Timmons (Sol Driven Train / Sally & George/ Maya Devitry) Shelby Means Jeremiah Fox Macelyn Batten Elise Testone Danielle Howle AC Scar Matt Thompson David Vaughn George Fox and More… *By purchasing a ticket, you agree to",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "The Charleston Christmas Special",
+            "location": "Charleston, SC",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonmusichall.com/event/the-charleston-christmas-special-5/",
+            "sourceName": "Charleston Music Hall",
+            "note": "Friday, December 11 at 7:00 PM. Doors: 6:00 pm | Show: 7:00 pm | Tickets:",
+            "hasMore": false,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "The Reckoning",
+            "location": "29412, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonpourhouse.com/event/the-reckoning/",
+            "sourceName": "Charleston Pour House",
+            "note": "Friday, December 11 at 9:00 PM. The Reckoning All Request Christmas Friday, December 11th 2026 Charleston Pour House | Main Stage $15 advance / $20 day of show 8pm doors / 9pm show 2X Sets The Reckoning Reckoning presents their annual all-request night of Grateful Dead, Jerry Garcia Band & More… * Requests will be collected on the facebook event page.  * Deadline for requests Friday 11. 27.",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "WORK IT!",
+            "location": "Charleston, SC",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "unknown",
+            "costLabel": "Ask venue",
+            "link": "https://musicfarm.com/event/work-it-90s-2000s-rb-and-hip-hop-night-18/",
+            "sourceName": "Music Farm",
+            "note": "Friday, December 11 at 9:00 PM. Doors: 8:30 pm | Show: 9:00 pm",
+            "hasMore": false,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "Poho Holiday Market",
+            "location": "29412, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "free",
+            "costLabel": "Free",
+            "link": "https://charlestonpourhouse.com/event/pop-up-market-2026-12-12/",
+            "sourceName": "Charleston Pour House",
+            "note": "Saturday, December 12 at 11:00 AM. The Poho Holiday Market Saturday 12. 12. 26 Charleston Pour House | Back Lot 11am-4pm Free Admission Music by Foxy G’s Soapbox Pop-Up Market Shop goods from 40+ vendors including local artists, makers, vintage & vinyl collectors & more!",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "Oyster Roast",
+            "location": "29412, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "free",
+            "costLabel": "Free",
+            "link": "https://charlestonpourhouse.com/event/oyster-roast-2-2026-12-05/2026-12-12/",
+            "sourceName": "Charleston Pour House",
+            "note": "Saturday, December 12 at 12:00 PM. Oyster Roast w/ Steampot Social Saturday, December 12th & 19th, 2026 Charleston Pour House | Back Lot 12pm-4pm Advance tickets will be available for Oysters > $30 *tickets are for oysters only, admission is FREE + Jack of Cups will be open selling additional food * Deck Bar opens @ Noon College Football on all tvs Jack of Cups BEBOP container kitchen open at Noon Steampot Social Founded and operated by a Charleston native, Steampot Social was built around one simple idea: bringing the authentic Lowcountry gathering",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "The Charleston Christmas Special",
+            "location": "Charleston, SC",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonmusichall.com/event/the-charleston-christmas-special-2/",
+            "sourceName": "Charleston Music Hall",
+            "note": "Saturday, December 12 at 2:00 PM. Doors: 1:00 pm | Show: 2:00 pm | Tickets:",
+            "hasMore": false,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "The First Waltz",
+            "location": "SC, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonpourhouse.com/event/the-first-waltz/",
+            "sourceName": "Charleston Pour House",
+            "note": "Saturday, December 12 at 5:00 PM. Rock N’ Roll Rescue Benefit The First Waltz Saturday, December 12th 2026 Charleston Pour House | Deck Stage 4pm doors /5pm show 2 x sets $20 Advanced / $20 Day of Show Rock N’ Roll Rescue Founded by legendary music promoter Bunky Odom in 2022, Rock N Roll Rescue started with a simple idea: every kid who wants to play music should own an instrument.  Our board and ambassadors include concert promoters, venue founders, respected educators, touring musicians, and advocates committed to bridging the gap between",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "The Charleston Christmas Special",
+            "location": "Charleston, SC",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonmusichall.com/event/the-charleston-christmas-special-3/",
+            "sourceName": "Charleston Music Hall",
+            "note": "Saturday, December 12 at 7:00 PM. Doors: 6:00 pm | Show: 7:00 pm | Tickets:",
+            "hasMore": false,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "The Funky Christmas Jingle Ball VIII",
+            "location": "29412, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://charlestonpourhouse.com/event/the-funky-christmas-jingle-ball-viii/",
+            "sourceName": "Charleston Pour House",
+            "note": "Saturday, December 12 at 9:00 PM. The Funky Christmas Jingleball VIII Hosted by Campbell Brown & Slim S. O. U.",
+            "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "Rock The 90s: The Official 90’s Rock Tribute on the inside stage",
+            "location": "Isle of Palms, SC",
+            "city": "Isle of Palms",
+            "distanceMiles": 82,
+            "distanceLabel": "about 82 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://the-windjammer.com/event/rock-the-90s-the-official-90s-rock-tribute-on-the-inside-stage/",
+            "sourceName": "The Windjammer",
+            "note": "Friday, December 11 at 9:00 PM. 9:00 pm | Artist Website Rock the 90s is the ultimate time machine for fans of ‘90s rock and pop culture!  Celebrating 11 years of electrifying live performances, the band brings the spirit of the ‘90s back to life with authentic renditions of the classic ‘90s hits we all love.  From Nirvana, Red Hot Chili Peppers, and [&hellip;] | Tickets:",
+            "hasMore": false,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "Tomorrow’s Problem + Fudge: Winter Tour 2026 w/ Five Door Sedan",
+            "location": "Isle of Palms, SC",
+            "city": "Isle of Palms",
+            "distanceMiles": 82,
+            "distanceLabel": "about 82 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://the-windjammer.com/event/tomorrows-problem-fudge-winter-tour-2026/",
+            "sourceName": "The Windjammer",
+            "note": "Saturday, December 12 at 9:00 PM. 9:00 pm | THIS SHOW IS ON THE INSIDE STAGE ABOUT TOMORROW’S PROBLEM: Tomorrow’s Problem is an energetic and upbeat band from Columbia, South Carolina.  Formed at the University of South Carolina, the band later moved to Charleston, SC to craft their debut EP.  Drawing inspiration from legends like Jimi Hendrix and Red Hot Chili Peppers, along with [&hellip;] | Tickets:",
+            "hasMore": false,
+            "tags": [
+              "Live Music"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Supplier Price Watch",
+        "items": [
+          {
+            "name": "Seafood — Local seafood | published item prices",
+            "supplierName": "Captain Harry's Select Seafood",
+            "location": "Captain Harry's Select Seafood (Charleston)",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "checkedOn": "2026-12-06",
+            "link": "https://www.seafoodchs.com",
+            "note": "Fresh Shrimp | 1 lb at $12.00/lb ($12.00 per lb).",
+            "history": [
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12,
+              12
+            ],
+            "tags": [
+              "Seafood"
+            ]
+          },
+          {
+            "name": "Produce — Supplier produce | published item prices",
+            "supplierName": "Captain Harry's Select Seafood",
+            "location": "Captain Harry's Select Seafood (Charleston)",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "checkedOn": "2026-12-06",
+            "link": "https://www.seafoodchs.com",
+            "note": "Organic String Beans | 1 lb at $6.00/lb ($6.00 per lb).",
+            "history": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "tags": [
+              "Produce"
+            ]
+          },
+          {
+            "name": "Honey — Raw honey | published package prices",
+            "supplierName": "Captain Harry's Select Seafood",
+            "location": "Captain Harry's Select Seafood (Charleston)",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "checkedOn": "2026-12-06",
+            "link": "https://www.seafoodchs.com",
+            "note": "Raw Honey | 32 oz at $24.00 (32 oz jar).",
+            "history": [
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24
+            ],
+            "tags": [
+              "Honey"
+            ]
+          },
+          {
+            "name": "Oysters — Farmed oysters | pack and bundle prices",
+            "supplierName": "Lowcountry Oyster Company",
+            "location": "Lowcountry Oyster Company (Charleston pickup)",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "checkedOn": "2026-12-06",
+            "link": "https://lowcooysters.com/collections/fresh-shellfish",
+            "note": "Lowcountry Cups | 50 pack options at From $94.00/pack (pickup pack).",
+            "history": [
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94
+            ],
+            "tags": [
+              "Oysters"
+            ]
+          },
+          {
+            "name": "Grains & Mill Goods — Lowcountry grains, rice, grits, cornmeal, flour, and milled staples | package prices",
+            "supplierName": "Carolina Plantation Rice",
+            "location": "Carolina Plantation Rice (South Carolina)",
+            "distanceMiles": 125,
+            "distanceLabel": "about 125 miles from Port Royal",
+            "checkedOn": "2026-12-06",
+            "link": "https://www.carolinaplantationrice.com/store/",
+            "note": "Carolina Plantation Corn Meal at $3.68 (published package).",
+            "history": [
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68,
+              3.68
+            ],
+            "tags": [
+              "Grains & Mill Goods"
+            ]
+          },
+          {
+            "name": "Mushrooms — Dried mushrooms and mushroom products | package prices",
+            "supplierName": "Lowcountry Fungi",
+            "location": "Lowcountry Fungi (Johns Island)",
+            "distanceMiles": 60,
+            "distanceLabel": "about 60 miles from Port Royal",
+            "checkedOn": "2026-12-06",
+            "link": "https://www.lowcountryfungi.com/shop",
+            "note": "Dehydrated Blue Oyster Mushroom | 2 oz at $16.00 (2 oz package).",
+            "history": [
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ],
+            "tags": [
+              "Mushrooms"
+            ]
+          },
+          {
+            "name": "Microgreens — Microgreens | listed item prices",
+            "supplierName": "Fry Farms",
+            "location": "Fry Farms (Johns Island)",
+            "distanceMiles": 60,
+            "distanceLabel": "about 60 miles from Port Royal",
+            "checkedOn": "2026-12-06",
+            "link": "https://www.fryfarms.org/shop-products",
+            "note": "Red Radish Microgreens at $8.00 (per listed item).",
+            "history": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "tags": [
+              "Microgreens"
+            ]
+          },
+          {
+            "name": "Farm Boxes — Farm box subscriptions | monthly tier prices",
+            "supplierName": "Whippoorwill Farms SC",
+            "location": "Whippoorwill Farms SC (Ridgeland)",
+            "distanceMiles": 18,
+            "distanceLabel": "about 18 miles from Port Royal",
+            "checkedOn": "2026-12-06",
+            "link": "https://whippoorwillfarmssc.com/thebox/",
+            "note": "Extra Small Lowcountry Farm Box at $75.00/month (per month).",
+            "history": [
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75,
+              75
+            ],
+            "tags": [
+              "Farm Boxes"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-05",
     "issueNumber": 205,
     "title": "Next 7 Days in Beaufort County",
