@@ -60,6 +60,22 @@
             ]
           },
           {
+            "name": "ROGER NEWMAN",
+            "location": "Beaufort County, SC",
+            "city": "Beaufort",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "unknown",
+            "costLabel": "Ask venue",
+            "link": "https://www.beaufortlifestyle.com/2026/12/01/december-events-happenings/",
+            "sourceName": "Beaufort Lifestyle",
+            "note": "Tuesday, December 8. 5:00-6:30 PM EDT",
+            "hasMore": false,
+            "tags": [
+              "Culture"
+            ]
+          },
+          {
             "name": "Birding at Whitehall Park: Land Preservation Nature Program",
             "location": "Beaufort, SC",
             "city": "Beaufort",
@@ -73,6 +89,38 @@
             "hasMore": false,
             "tags": [
               "Civic"
+            ]
+          },
+          {
+            "name": "CHARLES FRASER & STORIES OF EARLY SEA PINES DAYS",
+            "location": "Beaufort County, SC",
+            "city": "Beaufort",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "unknown",
+            "costLabel": "Ask venue",
+            "link": "https://www.enrole.com/uscbolli/jsp/calendar.jsp?category=&month=12&year=2026",
+            "sourceName": "USCB OLLI",
+            "note": "Wednesday, December 9 at 10:00 AM. OLLI membership or registration may be required.",
+            "hasMore": false,
+            "tags": [
+              "Education"
+            ]
+          },
+          {
+            "name": "MONTHLY PHILOSOPHY DISCUSSION GROUP",
+            "location": "Beaufort County, SC",
+            "city": "Beaufort",
+            "distanceMiles": 5,
+            "distanceLabel": "about 5 miles from Port Royal",
+            "costType": "unknown",
+            "costLabel": "Ask venue",
+            "link": "https://www.enrole.com/uscbolli/jsp/calendar.jsp?category=&month=12&year=2026",
+            "sourceName": "USCB OLLI",
+            "note": "Wednesday, December 9 at 1:00 PM. OLLI membership or registration may be required.",
+            "hasMore": false,
+            "tags": [
+              "Education"
             ]
           },
           {
