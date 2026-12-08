@@ -881,6 +881,71 @@ function sortRows(rows) {
   });
 }
 
+
+function parseOlliCalendar(text, source, year, month) {
+  const rows = [];
+  for (const cell of text.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)) {
+    const lines = htmlToLines(cell[1]);
+    const day = Number(lines[0]);
+    if (!Number.isInteger(day) || day < 1 || day > 31) continue;
+    const date = year+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+    if (new Date(date+'T12:00:00Z').getUTCMonth()+1 !== month) continue;
+    for (let i=1;i<lines.length;i++) {
+      const title = lines[i].match(/^\([A-Z][A-Z0-9, /]+\)\s+(.+)/i);
+      if (!title) continue;
+      const next = lines.slice(i+1,i+8);
+      const time = next.find(x=>/\d{1,2}:\d{2}\s*[ap]m\s*[-–]\s*\d{1,2}:\d{2}\s*[ap]m/i.test(x));
+      if (!time) continue;
+      const venue = next[next.indexOf(time)+1] || '';
+      if (!/campus|offsite|zoom/i.test(venue)) continue;
+      const times = time.match(/\d{1,2}:\d{2}\s*[ap]m/gi);
+      rows.push({Name:title[1],Tags:'Education',StartDate:date,EndDate:date,StartTime:parseClockTimeLabel(times[0]),EndTime:parseClockTimeLabel(times[1]),AllDay:'',Location:source.scope,Address:venue,Website:source.eventsUrl,Source:source.name,Notes:'OLLI membership or registration may be required.'});
+    }
+  }
+  return dedupeRows(rows);
+}
+
+async function fetchOlliCalendar(source) {
+  const rows = [];
+  for (let offset=-1;offset<=3;offset++) {
+    const d = new Date(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth()+offset);
+    const year=d.getUTCFullYear(), month=d.getUTCMonth()+1;
+    const url='https://www.enrole.com/uscbolli/jsp/calendar.jsp?category=&month='+month+'&year='+year;
+    rows.push(...parseOlliCalendar(await fetchText(url),{...source,eventsUrl:url},year,month));
+  }
+  if (!rows.length) throw new Error('No OLLI calendar cells parsed');
+  return dedupeRows(rows);
+}
+
+async function fetchLifestyleEvents(text, source) {
+  const links = new Set();
+  for (const a of text.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    if (!/events\s*(?:&|&amp;|and)\s*happenings/i.test(cleanHtmlText(stripHtmlTags(a[2])))) continue;
+    const url = new URL(a[1],source.eventsUrl);
+    if (url.hostname === new URL(source.eventsUrl).hostname) links.add(url.href);
+  }
+  const rows=[];
+  for (const url of [...links].slice(0,6)) {
+    const html=await fetchText(url);
+    const article=html.match(/<article\b[\s\S]*?<\/article>/i)?.[0] || html;
+    const year=url.match(/\/(20\d{2})\//)?.[1];
+    if (!year) continue;
+    const lines=htmlToLines(article);
+    for(let i=1;i<lines.length;i++) {
+      const m=lines[i].match(/^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+([A-Za-z]+)\s+(\d{1,2})(?:,\s*(20\d{2}))?\s*[-–,]?\s*(.*)$/i);
+      if(!m || !monthNumberFromLabel(m[1])) continue;
+      const title=lines[i-1];
+      if(!title || title.length>160 || /read more|courtesy|^\d/.test(title.toLowerCase())) continue;
+      const date=parseMonthDayYearLabel(m[1]+' '+m[2]+', '+(m[3]||year)).startDate;
+      const weekday=lines[i].split(/[ ,]/)[0];
+      if(new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'}).toLowerCase()!==weekday.toLowerCase()) continue;
+      rows.push({Name:title,Tags:'Culture',StartDate:date,EndDate:date,StartTime:'',EndTime:'',AllDay:'',Location:source.scope,Address:'',Website:url,Source:source.name,Notes:m[4]});
+    }
+  }
+  if(!rows.length) throw new Error('No dated monthly article listings parsed');
+  return dedupeRows(rows);
+}
+
 async function main() {
   const sources = readSources();
   const fetchableSources = sources.filter(isFetchableSource);
@@ -893,10 +958,10 @@ async function main() {
   for (const source of fetchableSources) {
     try {
       const targetUrl = source.fetchMethod === 'html_scrape' ? source.eventsUrl : source.subscriptionUrl;
-      const text = await fetchText(targetUrl);
+      const text = source.name === 'USCB OLLI' ? '' : await fetchText(targetUrl);
       const parsedEvents = (
         source.fetchMethod === 'html_scrape'
-          ? parseHtmlEvents(source, text)
+          ? source.name === 'USCB OLLI' ? await fetchOlliCalendar(source) : source.name === 'Beaufort Lifestyle' ? await fetchLifestyleEvents(text, source) : parseHtmlEvents(source, text)
           : parseIcal(text)
               .map((event) => buildEventRow(source, event))
               .filter(Boolean)
