@@ -149,7 +149,8 @@ function tagEmoji(tag) {
     'Live Music': '🎶',
     Sports: '🏅',
     Nature: '🌿',
-    Culture: '🏛️',
+    Culture: '🎨',
+    Literary: '📚',
     Markets: '🧺',
     'Food Trucks': '🚚',
     Seafood: '🦐',
@@ -518,13 +519,16 @@ function sectionEmoji(title) {
 }
 
 function itemEmoji(item) {
+  if (/\bbirding\b|\bnature (?:walk|program)\b|\bwildlife\b/i.test(item?.name || '')) return '🌿';
+  if (/\bauthor\b|\bauthors\b|\bbook (?:talk|signing|launch)\b|\broger newman\b/i.test(item?.name || '')) return '📚';
   const explicitTag = Array.isArray(item?.tags) ? item.tags[0] : '';
   const explicitMap = {
     Civic: '🏛️',
     'Live Music': '🎶',
     Sports: '🏅',
     Nature: '🌿',
-    Culture: '🏛️',
+    Culture: '🎨',
+    Literary: '📚',
     Markets: '🧺',
     'Food Trucks': '🚚',
     Seafood: '🦐',
@@ -592,7 +596,7 @@ function itemEmoji(item) {
 
   if (/\bboard\b|\bcommittee\b|\bcouncil\b|\breview board\b|\btransportation\b|\bpublic facilities\b|\bsolid waste\b|\bfinance\b|\badministration\b|\beconomic development\b/.test(text)) return '🏛️';
   if (/\bmusic\b|\bconcert\b|\bjazz\b|\bshow\b|\bband\b|\bsoundtrack\b/.test(text)) return '🎶';
-  if (/\barchitects?\b|\bhistoric\b|\bsymposium\b|\bmuseum\b|\blecture\b|\blibrary\b|\barts?\b|\bcultural\b|\btour\b/.test(text)) return '🏛️';
+  if (/\barchitects?\b|\bhistoric\b|\bsymposium\b|\bmuseum\b|\blecture\b|\blibrary\b|\barts?\b|\bcultural\b|\btour\b/.test(text)) return '🎨';
   if (/\bbowling\b|\bhockey\b|\bghost pirates\b|\bgame\b|\bsports?\b/.test(text)) return '🏅';
   if (/\btruck\b|\bpop-up\b|\bpop up\b|\bgrub\b|\bpalmetto pops\b|\btime to eat\b/.test(text)) return '🚚';
   if (/\bkitchen\b|\bcafe\b|\bbakery\b|\bmeals?\b|\bdeli\b|\bbutcher\b/.test(text)) return '🍽️';
