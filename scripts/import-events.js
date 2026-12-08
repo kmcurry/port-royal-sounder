@@ -785,6 +785,21 @@ function dedupeRows(rows) {
   });
 }
 
+function dedupeSupplementalRows(rows) {
+  const supplemental = new Set(['Beaufort Lifestyle', 'USCB OLLI']);
+  const normalize = value => String(value || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const key = row => [normalize(row.Name), row.StartDate, row.StartTime, normalize(row.Address || row.Location)].join('|');
+  const primary = new Set(rows.filter(row => !supplemental.has(row.Source)).map(key));
+  const seen = new Set();
+  return rows.filter(row => {
+    if (!supplemental.has(row.Source)) return true;
+    const k = key(row);
+    if (primary.has(k) || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
 function sortRows(rows) {
   return [...rows].sort((left, right) => {
     const leftKey = [left.StartDate || '9999-12-31', left.StartTime || '23:59', left.Name.toLowerCase(), left.Source.toLowerCase()];
@@ -826,7 +841,7 @@ async function main() {
     const source = row.Source.trim();
     return !managedSources.has(source) || !successfulSources.has(source);
   });
-  const mergedRows = sortRows(dedupeRows([...preservedRows, ...importedRows]));
+  const mergedRows = sortRows(dedupeSupplementalRows(dedupeRows([...preservedRows, ...importedRows])));
   fs.writeFileSync(EVENTS_PATH, stringifyCsv(mergedRows, EVENT_HEADERS), 'utf8');
   console.log(`Imported ${importedRows.length} subscribed events from ${fetchableSources.length} source(s).`);
   if (failures.length > 0) {
