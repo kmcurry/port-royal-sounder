@@ -647,7 +647,58 @@ function parseUscbChamberMusicEvents(text, source) {
   return dedupeRows(rows);
 }
 
+
+function parseStructuredEvents(text, source) {
+  const events = [];
+  const visit = node => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) { node.forEach(visit); return; }
+    const types = [node['@type']].flat();
+    if (types.some(t => typeof t === 'string' && /Event$/.test(t)) && typeof node.name === 'string') {
+      const start = String(node.startDate || '').match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/);
+      const end = String(node.endDate || '').match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/);
+      const location = Array.isArray(node.location) ? node.location[0] : node.location;
+      const address = location?.address;
+      const addressText = typeof address === 'string' ? address : [address?.streetAddress,address?.addressLocality,address?.addressRegion,address?.postalCode].filter(Boolean).join(', ');
+      if (start && !/Cancelled|Postponed/i.test(node.eventStatus || '')) events.push({
+        Name:cleanHtmlText(node.name), Tags:inferHtmlEventTag(source,node.name,''), StartDate:start[1], EndDate:end?.[1] || start[1], StartTime:start[2] || '', EndTime:end?.[2] || '', AllDay:'', Location:source.scope, Address:[location?.name,addressText].filter(Boolean).join(', '), Website:typeof node.url === 'string' ? new URL(node.url,source.eventsUrl).href : source.eventsUrl, Source:source.name, Notes:''
+      });
+    }
+    Object.values(node).forEach(visit);
+  };
+  for (const match of text.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try { visit(JSON.parse(match[1])); } catch (error) { console.warn(source.name + ': invalid structured data: ' + error.message); }
+  }
+  return dedupeRows(events);
+}
+
+function parseLunchWithAuthors(text, source) {
+  const structured = parseStructuredEvents(text, source);
+  if (structured.length) return structured;
+  const lines = htmlToLines(text);
+  const rows = [];
+  for (let i=0;i<lines.length;i++) {
+    const match = lines[i].match(/^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)?[,]?\s*([A-Za-z]+)\s+(\d{1,2}),?\s+(20\d{2})$/i);
+    if (!match || !monthNumberFromLabel(match[1])) continue;
+    const title = lines[i+1] || '';
+    if (!/^[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}$/.test(title)) continue;
+    const date = parseMonthDayYearLabel(match[1]+' '+match[2]+', '+match[3]).startDate;
+    rows.push({Name:'Lunch with Authors: '+title,Tags:'Culture',StartDate:date,EndDate:date,StartTime:'',EndTime:'',AllDay:'',Location:source.scope,Address:'',Website:source.eventsUrl,Source:source.name,Notes:'Check organizer for venue, time and tickets.'});
+  }
+  if (!rows.length) throw new Error('No explicit dated author listings found');
+  return dedupeRows(rows);
+}
+
+function parseSupplementalEvents(text, source) {
+  const rows = parseStructuredEvents(text, source);
+  if (!rows.length) throw new Error('No structured Event records found; preserving previous listings');
+  return rows;
+}
+
 function parseHtmlEvents(source, text) {
+  if (source.name === 'USCB Lunch with Authors') return parseLunchWithAuthors(text, source);
+  if (['USCB Sea Islands Center Gallery','USCB OLLI','Beaufort Lifestyle'].includes(source.name)) return parseSupplementalEvents(text, source);
+
   if (source.name === 'USCB Chamber Music') return parseUscbChamberMusicEvents(text, source);
 
   if (source.name === 'USCB Center for the Arts') {
@@ -852,6 +903,7 @@ async function main() {
       )
         .filter(isWithinImportWindow)
         .filter((row) => shouldIncludeEvent(source, row));
+      if (!parsedEvents.length && ['USCB Chamber Music','USCB Lunch with Authors','USCB Sea Islands Center Gallery','USCB OLLI','Beaufort Lifestyle'].includes(source.name)) throw new Error('No events in import window; preserving previous listings');
       importedRows.push(...parsedEvents);
       successfulSources.add(source.name);
     } catch (error) {
