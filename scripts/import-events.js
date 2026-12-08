@@ -627,7 +627,29 @@ function parseWindjammerEvents(text, source) {
   return dedupeRows(events);
 }
 
+function parseUscbChamberMusicEvents(text, source) {
+  const lines = htmlToLines(text);
+  const season = lines.map(line => line.match(/\b(20\d{2})\s*[-–]\s*(\d{2}|20\d{2})\s+SEASON\b/i)).find(Boolean);
+  if (!season) throw new Error('Chamber music season not found');
+  const startYear = Number(season[1]);
+  const endYear = season[2].length === 2 ? Number(season[1].slice(0,2) + season[2]) : Number(season[2]);
+  const schedule = lines.find(line => /November\s+\d+.*January\s+\d+.*February\s+\d+/i.test(line));
+  if (!schedule) throw new Error('Chamber music schedule not found');
+  const soldOut = lines.some(line => /in.person seating is sold.out/i.test(line));
+  const dates = [...schedule.matchAll(/([A-Za-z]+)\s+(\d{1,2})/g)];
+  const rows = dates.map(match => {
+    const month = monthNumberFromLabel(match[1]);
+    if (!month) return null;
+    const date = [month >= 7 ? startYear : endYear, String(month).padStart(2,'0'), String(Number(match[2])).padStart(2,'0')].join('-');
+    return {Name:'USCB Chamber Music Concert', Tags:'Live Music', StartDate:date, EndDate:date, StartTime:'', EndTime:'', AllDay:'', Location:'Beaufort, SC', Address:'USCB Center for the Arts, 805 Carteret Street, Beaufort, SC 29902', Website:source.eventsUrl, Source:source.name, Notes:soldOut ? 'In-person season sold out; check virtual access on organizer website.' : 'Check organizer website for performance time and tickets.'};
+  }).filter(Boolean);
+  if (!rows.length) throw new Error('No chamber music dates parsed');
+  return dedupeRows(rows);
+}
+
 function parseHtmlEvents(source, text) {
+  if (source.name === 'USCB Chamber Music') return parseUscbChamberMusicEvents(text, source);
+
   if (source.name === 'USCB Center for the Arts') {
     return parseUscbCenterForTheArtsEvents(text, source);
   }
