@@ -427,6 +427,8 @@ function splitTags(value) {
 }
 
 function inferEventTags(event) {
+  if (/\bbirding\b|\bnature (?:walk|program)\b|\bwildlife\b/i.test(event.Name || '')) return ['Nature'];
+  if (/\bauthor\b|\bauthors\b|\bbook (?:talk|signing|launch)\b|\broger newman\b/i.test(event.Name || '')) return ['Literary'];
   const explicit = splitTags(event.Tags);
   if (explicit.length) {
     return explicit;
