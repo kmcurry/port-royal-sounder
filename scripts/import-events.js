@@ -677,13 +677,15 @@ function parseLunchWithAuthors(text, source) {
   if (structured.length) return structured;
   const lines = htmlToLines(text);
   const rows = [];
+  const noon = lines.some(line => /all luncheons will be held at 12\s*pm/i.test(line));
+  const venue = lines.some(line => /Belfair Clubhouse/i.test(line)) && lines.some(line => /200 Belfair Oaks Blvd/i.test(line));
   for (let i=0;i<lines.length;i++) {
     const match = lines[i].match(/^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)?[,]?\s*([A-Za-z]+)\s+(\d{1,2}),?\s+(20\d{2})$/i);
     if (!match || !monthNumberFromLabel(match[1])) continue;
     const title = lines[i+1] || '';
     if (!/^[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}$/.test(title)) continue;
     const date = parseMonthDayYearLabel(match[1]+' '+match[2]+', '+match[3]).startDate;
-    rows.push({Name:'Lunch with Authors: '+title,Tags:'Culture',StartDate:date,EndDate:date,StartTime:'',EndTime:'',AllDay:'',Location:source.scope,Address:'',Website:source.eventsUrl,Source:source.name,Notes:'Check organizer for venue, time and tickets.'});
+    rows.push({Name:'Lunch with Authors: '+title,Tags:'Literary',StartDate:date,EndDate:date,StartTime:noon?'12:00':'',EndTime:'',AllDay:'',Location:source.scope,Address:venue?'Belfair Clubhouse, 200 Belfair Oaks Blvd, Bluffton, SC':'',Website:source.eventsUrl,Source:source.name,Notes:'Tickets required; check organizer for availability. Reservations due seven days before each luncheon.'});
   }
   if (!rows.length) throw new Error('No explicit dated author listings found');
   return dedupeRows(rows);
@@ -862,12 +864,19 @@ function dedupeSupplementalRows(rows) {
   const supplemental = new Set(['Beaufort Lifestyle', 'USCB OLLI']);
   const normalize = value => String(value || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const key = row => [normalize(row.Name), row.StartDate, row.StartTime, normalize(row.Address || row.Location)].join('|');
-  const primary = new Set(rows.filter(row => !supplemental.has(row.Source)).map(key));
+  const primaryRows = rows.filter(row => !supplemental.has(row.Source));
+  const primary = new Set(primaryRows.map(key));
   const seen = new Set();
   return rows.filter(row => {
     if (!supplemental.has(row.Source)) return true;
     const k = key(row);
-    if (primary.has(k) || seen.has(k)) return false;
+    const name = normalize(row.Name);
+    const literaryDuplicate = row.Source === 'Beaufort Lifestyle' && name.split(' ').length >= 2 && primaryRows.some(p =>
+      p.StartDate === row.StartDate && /\bauthor\b|\bliterary\b/i.test(p.Name+' '+p.Source) &&
+      (' '+normalize(p.Name)+' ').includes(' '+name+' ') &&
+      (!row.StartTime || !p.StartTime || row.StartTime === p.StartTime) &&
+      normalize(p.Location).split(' ')[0] === normalize(row.Location).split(' ')[0]);
+    if (primary.has(k) || seen.has(k) || literaryDuplicate) return false;
     seen.add(k);
     return true;
   });
