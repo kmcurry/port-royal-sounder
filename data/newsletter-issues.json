@@ -522,8 +522,24 @@
             "costLabel": "Paid",
             "link": "https://charlestonpourhouse.com/event/creative-misfits/",
             "sourceName": "Charleston Pour House",
-            "note": "Sunday, December 13 at 6:30 PM. Creative Misfits Live!  Benefitting Heart Inclusive Arts Community Friday, December 13, 2026 Charleston Pour House | Deck Stage Doors 6:00pm / Show 6:30pm Creative Misfits Creative Misfits Live!  is a full throttle rock show starring the HEARTists to close out their Creative Misfits fundraising event.",
+            "note": "Sunday, December 13 at 6:30 PM. Creative Misfits Live!  Benefitting Heart Inclusive Arts Community W/ Operation Irie feat.  Layton Meacham Friday, December 13, 2026 Charleston Pour House | Deck Stage Doors 6:00pm / Show 6:30pm Creative Misfits Creative Misfits Live!",
             "hasMore": true,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "Operation Irie",
+            "location": "SC, United States",
+            "city": "Charleston",
+            "distanceMiles": 72,
+            "distanceLabel": "about 72 miles from Port Royal",
+            "costType": "free",
+            "costLabel": "Free",
+            "link": "https://charlestonpourhouse.com/event/operation-irie/",
+            "sourceName": "Charleston Pour House",
+            "note": "Sunday, December 13 at 8:30 PM. Operation Irie ft.  Layton Meacham Sunday, December 13, 2026 Charleston Pour House | Deck Stage Show 8:30pm uuring Creative Misfits Benefit Show FREE SHOW",
+            "hasMore": false,
             "tags": [
               "Live Music"
             ]
