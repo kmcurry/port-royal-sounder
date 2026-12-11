@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-10",
+    "checkedAt": "2026-12-11T04:21:46.922Z",
+    "sections": 8,
+    "items": 42,
+    "priceStatus": {
+      "manual": 42
+    },
+    "specialStatus": {
+      "unknown": 42
+    },
+    "freshPrices": 0,
+    "manualPrices": 42,
+    "stalePrices": 0,
+    "blockedPrices": 0,
+    "freshSpecials": 0,
+    "configuredSpecials": 0,
+    "staleSpecials": 0,
+    "blockedSpecials": 0
+  },
+  {
     "date": "2026-12-09",
     "checkedAt": "2026-12-10T01:27:48.032Z",
     "sections": 8,
@@ -2362,26 +2382,6 @@
   {
     "date": "2026-08-12",
     "checkedAt": "2026-08-12T11:56:02.101Z",
-    "sections": 8,
-    "items": 42,
-    "priceStatus": {
-      "manual": 42
-    },
-    "specialStatus": {
-      "unknown": 42
-    },
-    "freshPrices": 0,
-    "manualPrices": 42,
-    "stalePrices": 0,
-    "blockedPrices": 0,
-    "freshSpecials": 0,
-    "configuredSpecials": 0,
-    "staleSpecials": 0,
-    "blockedSpecials": 0
-  },
-  {
-    "date": "2026-08-11",
-    "checkedAt": "2026-08-11T11:55:01.423Z",
     "sections": 8,
     "items": 42,
     "priceStatus": {
