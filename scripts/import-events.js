@@ -980,7 +980,7 @@ function parseArtsHhiEvents(text, source) {
     const h=headings[i], title=cleanHtmlText(stripHtmlTags(h[1]));
     if (!title) continue;
     const before=htmlToLines(text.slice(i ? headings[i-1].index+headings[i-1][0].length : 0,h.index));
-    const date=before.slice(-6).reverse().map(parseArtsHhiDate).find(Boolean);
+    const date=before.slice(-12).reverse().map(parseArtsHhiDate).find(Boolean);
     if (!date || before.slice(-3).some(x=>/^community partner$/i.test(x))) continue;
     const after=text.slice(h.index+h[0].length,headings[i+1]?.index ?? text.length);
     const link=[...after.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)].find(a=>/^learn more$/i.test(cleanHtmlText(stripHtmlTags(a[2]))));
@@ -988,7 +988,7 @@ function parseArtsHhiEvents(text, source) {
     const url=new URL(cleanHtmlText(link[1]),source.eventsUrl);
     if (url.hostname!==new URL(source.eventsUrl).hostname || !/^\/(?:theater-series|presenting-series|special-events|education)\//.test(url.pathname)) continue;
     const description=htmlToLines(after.slice(0,link.index)).join(' ');
-    const tag=/comedy|comedian/i.test(description)?'Comedy':url.pathname.startsWith('/theater-series/')?'Culture':inferHtmlEventTag(source,title,description);
+    const tag=/comedy|comedian/i.test(description)?'Comedy':url.pathname.startsWith('/theater-series/')||url.pathname.includes('taste-of-gullah')?'Culture':inferHtmlEventTag(source,title,description);
     rows.push({Name:title,Tags:tag,StartDate:date.startDate,EndDate:date.endDate,StartTime:'',EndTime:'',AllDay:'',Location:source.scope,Address:'Arts Center of Coastal Carolina, 14 Shelter Cove Lane, Hilton Head Island, SC 29928',Website:url.href,Source:source.name,Notes:date.startDate!==date.endDate?'Production run; check organizer for individual performance dates and times.':'Check organizer for performance time and tickets.'});
   }
   return dedupeRows(rows);
