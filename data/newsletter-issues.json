@@ -108,22 +108,6 @@
             ]
           },
           {
-            "name": "Historic Preservation Review Board",
-            "location": "Beaufort, SC",
-            "city": "Beaufort",
-            "distanceMiles": 5,
-            "distanceLabel": "about 5 miles from Port Royal",
-            "costType": "free",
-            "costLabel": "Free",
-            "link": "https://www.beaufortcountysc.gov/events/2026/12/12.17.2026 HPRB.html",
-            "sourceName": "Beaufort County Calendar",
-            "note": "Thursday, December 17 at 1:00 PM. Public meeting listed on Beaufort County Calendar.",
-            "hasMore": false,
-            "tags": [
-              "Civic"
-            ]
-          },
-          {
             "name": "Sheldon Township Fire District",
             "location": "5 Fire Station Lane, Sheldon SC 29941 - Fire Station Headquarters",
             "city": "5 Fire Station Lane, Sheldon SC 29941 - Fire Station Headquarters",
@@ -153,6 +137,38 @@
             "hasMore": false,
             "tags": [
               "Civic"
+            ]
+          },
+          {
+            "name": "Cheyenne Jackson",
+            "location": "Hilton Head Island, SC",
+            "city": "Hilton Head Island",
+            "distanceMiles": 36,
+            "distanceLabel": "about 36 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://www.artshhi.com/presenting-series/cheyenne-jackson",
+            "sourceName": "Arts Center of Coastal Carolina",
+            "note": "Tuesday, December 15 at 4:00 PM. Check organizer for performance time and tickets.",
+            "hasMore": false,
+            "tags": [
+              "Live Music"
+            ]
+          },
+          {
+            "name": "Cheyenne Jackson",
+            "location": "Hilton Head Island, SC",
+            "city": "Hilton Head Island",
+            "distanceMiles": 36,
+            "distanceLabel": "about 36 miles from Port Royal",
+            "costType": "paid",
+            "costLabel": "Paid",
+            "link": "https://www.artshhi.com/presenting-series/cheyenne-jackson",
+            "sourceName": "Arts Center of Coastal Carolina",
+            "note": "Tuesday, December 15 at 7:30 PM. Check organizer for performance time and tickets.",
+            "hasMore": false,
+            "tags": [
+              "Live Music"
             ]
           },
           {
