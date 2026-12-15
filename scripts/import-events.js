@@ -955,6 +955,73 @@ async function fetchLifestyleEvents(text, source) {
   return dedupeRows(rows);
 }
 
+
+function parseArtsHhiDate(label) {
+  const months = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
+  const m = label.trim().match(/^([a-z]+)\s+(\d{1,2})(?:,?\s+(20\d{2}))?(?:\s*[-–—]\s*(?:([a-z]+)\s+)?(\d{1,2}),?\s*(20\d{2})?)?$/i);
+  if (!m || !(m[3] || m[6])) return null;
+  const a = months.indexOf(m[1].slice(0,3).toLowerCase())+1;
+  const b = m[4] ? months.indexOf(m[4].slice(0,3).toLowerCase())+1 : a;
+  const y = Number(m[3] || m[6]) - (!m[3] && b<a ? 1 : 0);
+  const z = Number(m[6] || y+(b<a?1:0));
+  const iso = (year,month,day) => {
+    if (!month) return '';
+    const d = new Date(Date.UTC(year,month-1,Number(day)));
+    return d.getUTCMonth()===month-1 && d.getUTCDate()===Number(day) ? d.toISOString().slice(0,10) : '';
+  };
+  const startDate=iso(y,a,m[2]), endDate=iso(z,b,m[5]||m[2]);
+  return startDate && endDate && endDate>=startDate ? {startDate,endDate} : null;
+}
+
+function parseArtsHhiEvents(text, source) {
+  const rows=[];
+  const headings=[...text.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi)];
+  for (let i=0;i<headings.length;i++) {
+    const h=headings[i], title=cleanHtmlText(stripHtmlTags(h[1]));
+    if (!title) continue;
+    const before=htmlToLines(text.slice(i ? headings[i-1].index+headings[i-1][0].length : 0,h.index));
+    const date=before.slice(-6).reverse().map(parseArtsHhiDate).find(Boolean);
+    if (!date || before.slice(-3).some(x=>/^community partner$/i.test(x))) continue;
+    const after=text.slice(h.index+h[0].length,headings[i+1]?.index ?? text.length);
+    const link=[...after.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)].find(a=>/^learn more$/i.test(cleanHtmlText(stripHtmlTags(a[2]))));
+    if (!link) continue;
+    const url=new URL(cleanHtmlText(link[1]),source.eventsUrl);
+    if (url.hostname!==new URL(source.eventsUrl).hostname || !/^\/(?:theater-series|presenting-series|special-events|education)\//.test(url.pathname)) continue;
+    const description=htmlToLines(after.slice(0,link.index)).join(' ');
+    const tag=/comedy|comedian/i.test(description)?'Comedy':url.pathname.startsWith('/theater-series/')?'Culture':inferHtmlEventTag(source,title,description);
+    rows.push({Name:title,Tags:tag,StartDate:date.startDate,EndDate:date.endDate,StartTime:'',EndTime:'',AllDay:'',Location:source.scope,Address:'Arts Center of Coastal Carolina, 14 Shelter Cove Lane, Hilton Head Island, SC 29928',Website:url.href,Source:source.name,Notes:date.startDate!==date.endDate?'Production run; check organizer for individual performance dates and times.':'Check organizer for performance time and tickets.'});
+  }
+  return dedupeRows(rows);
+}
+
+async function fetchArtsHhiEvents(text,source) {
+  const rows=parseArtsHhiEvents(text,source);
+  if (!rows.length) throw new Error('No dated Arts Center cards parsed');
+  const extra=[];
+  for (const row of rows) {
+    try {
+      const html=await fetchText(row.Website);
+      const related=parseArtsHhiEvents(html,source);
+      extra.push(...related);
+      if(row.StartDate!==row.EndDate) continue;
+      const lines=htmlToLines(html);
+      const idx=lines.findIndex(x=>parseArtsHhiDate(x)?.startDate===row.StartDate);
+      const label=idx>=0?lines[idx+1]||'':'';
+      const range=label.match(/^(\d{1,2}:\d{2})\s*[-–—]\s*(\d{1,2}:\d{2})\s*(am|pm)$/i);
+      if(range && Number(range[1].split(':')[0])===12) {
+        row.StartTime=parseClockTimeLabel(range[1]+' '+range[3]);
+        row.EndTime=parseClockTimeLabel(range[2]+' '+range[3]);
+      } else if (/^\d{1,2}:\d{2}\s*[ap]m(?:\s*(?:&|and|,)\s*\d{1,2}:\d{2}\s*[ap]m)*$/i.test(label)) {
+        const times=[...label.matchAll(/\d{1,2}:\d{2}\s*[ap]m/gi)].map(m=>parseClockTimeLabel(m[0]));
+        row.StartTime=times[0];
+        extra.push(...times.slice(1).map(t=>({...row,StartTime:t})));
+      }
+    } catch(error) { console.warn(source.name+': '+row.Website+': '+error.message); }
+  }
+  const keys=new Set(rows.map(r=>r.Website+'|'+r.StartDate));
+  return dedupeRows([...rows,...extra.filter(r=>r.StartTime || !keys.has(r.Website+'|'+r.StartDate))]);
+}
+
 async function main() {
   const sources = readSources();
   const fetchableSources = sources.filter(isFetchableSource);
@@ -970,14 +1037,14 @@ async function main() {
       const text = source.name === 'USCB OLLI' ? '' : await fetchText(targetUrl);
       const parsedEvents = (
         source.fetchMethod === 'html_scrape'
-          ? source.name === 'USCB OLLI' ? await fetchOlliCalendar(source) : source.name === 'Beaufort Lifestyle' ? await fetchLifestyleEvents(text, source) : parseHtmlEvents(source, text)
+          ? source.name === 'Arts Center of Coastal Carolina' ? await fetchArtsHhiEvents(text, source) : source.name === 'USCB OLLI' ? await fetchOlliCalendar(source) : source.name === 'Beaufort Lifestyle' ? await fetchLifestyleEvents(text, source) : parseHtmlEvents(source, text)
           : parseIcal(text)
               .map((event) => buildEventRow(source, event))
               .filter(Boolean)
       )
         .filter(isWithinImportWindow)
         .filter((row) => shouldIncludeEvent(source, row));
-      if (!parsedEvents.length && ['USCB Chamber Music','USCB Lunch with Authors','USCB Sea Islands Center Gallery','USCB OLLI','Beaufort Lifestyle'].includes(source.name)) throw new Error('No events in import window; preserving previous listings');
+      if (!parsedEvents.length && ['Arts Center of Coastal Carolina','USCB Chamber Music','USCB Lunch with Authors','USCB Sea Islands Center Gallery','USCB OLLI','Beaufort Lifestyle'].includes(source.name)) throw new Error('No events in import window; preserving previous listings');
       importedRows.push(...parsedEvents);
       successfulSources.add(source.name);
     } catch (error) {
