@@ -628,7 +628,13 @@
           }
         ]
       }
-    ]
+    ],
+    "buttondownEmailId": "em_147dyajyv89hytyehzsamc14xs",
+    "buttondownSlug": "port-royal-sounder-2026-12-21",
+    "buttondownStatus": "about_to_send",
+    "buttondownQueuedAt": "2026-12-21T21:41:15.360Z",
+    "buttondownEnvSource": "process.env",
+    "buttondownLastSubject": "Port Royal Sounder No. 220: the next 7 days of events and supplier prices"
   },
   {
     "id": "2026-12-20",
